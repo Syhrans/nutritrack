@@ -28,6 +28,64 @@ const MAX_IMAGE_SIZE = 10 * 1024 * 1024;
 
 const MEALS = ["breakfast", "lunch", "dinner", "snacks"];
 
+
+const HOME_WORKOUTS = [
+  {
+    id: "squat", image: "https://images.unsplash.com/photo-1566241142559-40e1dab266c6?auto=format&fit=crop&w=900&q=85", name: "Bodyweight squat", focus: "Legs · Glutes", level: "Beginner",
+    met: 5, duration: "2–3 min", sets: 3, reps: 12,
+    description: "Build lower-body strength with a controlled squat.",
+    steps: ["Stand with feet about shoulder-width apart and toes slightly out.", "Push your hips back and bend your knees as if sitting into a chair.", "Keep your chest lifted and knees tracking in line with your toes.", "Press through your whole foot to stand tall again."],
+    tips: "Keep your heels on the floor. Use a chair behind you for support if needed.",
+  },
+  {
+    id: "wall-pushup", image: "https://images.unsplash.com/photo-1598971639058-fab3c3109a00?auto=format&fit=crop&w=900&q=85", name: "Wall push-up", focus: "Chest · Arms", level: "Beginner",
+    met: 3.5, duration: "2–3 min", sets: 3, reps: 10,
+    description: "A joint-friendly push-up variation to build upper-body strength.",
+    steps: ["Face a wall and place your palms on it slightly wider than shoulder-width.", "Walk your feet back and keep your body in a straight line.", "Bend your elbows to bring your chest gently toward the wall.", "Push the wall away until your arms are straight, without locking them."],
+    tips: "Keep your body straight from head to heels; move your feet farther back to make it harder.",
+  },
+  {
+    id: "march", image: "https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=900&q=85", name: "Standing march", focus: "Cardio · Mobility", level: "Beginner",
+    met: 4, duration: "3 min", sets: 2, reps: 40,
+    description: "A low-impact cardio warm-up that can be done in a small space.",
+    steps: ["Stand tall with your feet hip-width apart.", "Lift one knee comfortably toward your waist while swinging the opposite arm.", "Lower with control and repeat on the other side.", "Keep alternating at a steady, comfortable pace."],
+    tips: "Hold a stable chair or wall if you need extra balance.",
+  },
+  {
+    id: "glute-bridge", image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=85", name: "Glute bridge", focus: "Glutes · Core", level: "Beginner",
+    met: 3.5, duration: "2–3 min", sets: 3, reps: 12,
+    description: "Activate your glutes and strengthen the back of your hips.",
+    steps: ["Lie on your back with knees bent and feet flat, hip-width apart.", "Brace your core gently and press through your heels.", "Lift your hips until shoulders, hips and knees form a comfortable line.", "Pause briefly, then lower slowly without arching your lower back."],
+    tips: "Avoid pushing your ribs upward or over-arching your back.",
+  },
+  {
+    id: "bird-dog", image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85", name: "Bird dog", focus: "Core · Back", level: "Beginner",
+    met: 3, duration: "2–3 min", sets: 2, reps: 10,
+    description: "Train core stability and controlled movement.",
+    steps: ["Start on hands and knees with hands under shoulders and knees under hips.", "Tighten your core and extend one arm forward and the opposite leg back.", "Keep your hips level and avoid twisting your torso.", "Return slowly and switch sides."],
+    tips: "Move slowly; a smaller range of motion is better than losing balance.",
+  },
+  {
+    id: "jumping-jack", image: "https://images.unsplash.com/photo-1517963879433-6ad2b056d712?auto=format&fit=crop&w=900&q=85", name: "Jumping jacks", focus: "Full body · Cardio", level: "Intermediate",
+    met: 8, duration: "1–2 min", sets: 3, reps: 20,
+    description: "Raise your heart rate with a simple full-body movement.",
+    steps: ["Stand tall with arms by your sides and feet together.", "Jump or step your feet apart while lifting your arms overhead.", "Bring your feet together and lower your arms with control.", "Repeat at a pace that lets you maintain good form."],
+    tips: "For a low-impact option, step one foot out at a time instead of jumping.",
+  },
+];
+
+function ExerciseFigure({ exercise }) {
+  return (
+    <img
+      className="nt-exercise-photo"
+      src={exercise.image}
+      alt={`${exercise.name} exercise demonstration`}
+      loading="lazy"
+      decoding="async"
+    />
+  );
+}
+
 const DEFAULT_PROFILE = {
   age: 30,
   gender: "male",
@@ -219,6 +277,43 @@ function App() {
   const [profileSaving, setProfileSaving] = useState(false);
   const [profileLoaded, setProfileLoaded] = useState(false);
 
+  const [workoutHistory, setWorkoutHistory] = useState([]);
+  const [selectedWorkout, setSelectedWorkout] = useState(HOME_WORKOUTS[0]);
+  const [activeWorkout, setActiveWorkout] = useState(null);
+  const [workoutSets, setWorkoutSets] = useState("3");
+  const [workoutReps, setWorkoutReps] = useState("12");
+  const [workoutNotice, setWorkoutNotice] = useState("");
+
+  useEffect(() => {
+    if (!currentUser?.id) {
+      setWorkoutHistory([]);
+      setActiveWorkout(null);
+      return;
+    }
+    try {
+      const saved = JSON.parse(localStorage.getItem(`nutritrack_workouts_${currentUser.id}`) || "[]");
+      setWorkoutHistory(Array.isArray(saved) ? saved : []);
+    } catch {
+      setWorkoutHistory([]);
+    }
+    setActiveWorkout(null);
+  }, [currentUser?.id]);
+
+  useEffect(() => {
+    if (!currentUser?.id) return;
+    localStorage.setItem(`nutritrack_workouts_${currentUser.id}`, JSON.stringify(workoutHistory));
+  }, [workoutHistory, currentUser?.id]);
+
+  useEffect(() => {
+    if (!activeWorkout?.running) return undefined;
+    const timer = window.setInterval(() => {
+      setActiveWorkout((previous) => previous?.running
+        ? { ...previous, elapsedSeconds: previous.elapsedSeconds + 1 }
+        : previous);
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [activeWorkout?.running]);
+
   const loadDashboard = useCallback(async () => {
     setLoading(true);
     setError("");
@@ -380,6 +475,55 @@ function App() {
 
   const bmi = calculateBMI(profile.weight, profile.height);
   const currentBmiCategory = bmiCategory(bmi);
+
+  const todayKey = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kuala_Lumpur" });
+  const todaysWorkouts = workoutHistory.filter((item) => item.date === todayKey);
+  const workoutCaloriesToday = todaysWorkouts.reduce((sum, item) => sum + Number(item.calories || 0), 0);
+  const workoutMinutesToday = todaysWorkouts.reduce((sum, item) => sum + Number(item.minutes || 0), 0);
+  const elapsedSeconds = activeWorkout?.elapsedSeconds || 0;
+  const timerLabel = `${String(Math.floor(elapsedSeconds / 60)).padStart(2, "0")}:${String(elapsedSeconds % 60).padStart(2, "0")}`;
+
+  function chooseWorkout(workout) {
+    setSelectedWorkout(workout);
+    setWorkoutSets(String(workout.sets));
+    setWorkoutReps(String(workout.reps));
+    setWorkoutNotice("");
+  }
+
+  function startWorkout() {
+    if (!selectedWorkout) return;
+    if (activeWorkout?.running) return;
+    setActiveWorkout((previous) => previous && previous.exercise.id === selectedWorkout.id
+      ? { ...previous, running: true }
+      : { exercise: selectedWorkout, elapsedSeconds: 0, running: true, sets: Number(workoutSets) || 1, reps: Number(workoutReps) || 1 });
+    setWorkoutNotice("Workout timer started. Keep your movement controlled and comfortable.");
+  }
+
+  function pauseWorkout() {
+    setActiveWorkout((previous) => previous ? { ...previous, running: false } : previous);
+    setWorkoutNotice("Timer paused. Resume when you're ready.");
+  }
+
+  function finishWorkout() {
+    if (!activeWorkout) return;
+    const minutes = Math.max(0.5, Math.round((activeWorkout.elapsedSeconds / 60) * 10) / 10);
+    const weightKg = Math.max(1, Number(profile.weight) || 70);
+    const calories = Math.max(1, Math.round(activeWorkout.exercise.met * 3.5 * weightKg / 200 * minutes));
+    const entry = {
+      id: `${Date.now()}-${activeWorkout.exercise.id}`,
+      name: activeWorkout.exercise.name,
+      exerciseId: activeWorkout.exercise.id,
+      minutes,
+      calories,
+      sets: activeWorkout.sets,
+      reps: activeWorkout.reps,
+      date: new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kuala_Lumpur" }),
+      createdAt: new Date().toISOString(),
+    };
+    setWorkoutHistory((previous) => [entry, ...previous].slice(0, 100));
+    setActiveWorkout(null);
+    setWorkoutNotice(`${entry.name} saved · approximately ${calories} kcal burned.`);
+  }
 
   function updateProfile(field, value) {
     setProfile((previous) => ({
@@ -898,6 +1042,7 @@ function App() {
         <nav className="nt-nav" aria-label="Main navigation">
           <a className="active" href="#home">Overview</a>
           <a href="#food-search">Food scanner</a>
+          <a href="#workouts">Workouts</a>
           <a href="#diary">My diary</a>
           <a href="#profile">My goals</a>
         </nav>
@@ -926,10 +1071,11 @@ function App() {
             <div className="nt-calorie-main"><strong>{loading ? "…" : formatNumber(consumed)}</strong><span>kcal consumed</span></div>
             <div className="nt-progress-track"><span style={{ width: `${progressWidth}%` }} /></div>
             <div className="nt-progress-meta"><span>{Math.round(percent)}% of daily target</span><b>{formatNumber(goal)} kcal goal</b></div>
-            <div className="nt-calorie-footer"><div><small>REMAINING</small><strong>{formatNumber(remaining)} <i>kcal</i></strong></div><div><small>DAILY TARGET</small><strong>{formatNumber(goal)} <i>kcal</i></strong></div></div>
+            <div className="nt-calorie-footer"><div><small>REMAINING</small><strong>{formatNumber(remaining)} <i>kcal</i></strong></div><div><small>DAILY TARGET</small><strong>{formatNumber(goal)} <i>kcal</i></strong></div></div><div className="nt-calorie-exercise-note"><span>Exercise logged</span><b>−{formatNumber(workoutCaloriesToday)} kcal</b></div>
           </article>
           <article className="nt-summary-card protein-card"><div className="nt-summary-icon">◉</div><span>FOOD ENTRIES</span><strong>{logs.length}</strong><small>Meals and snacks logged today</small><a href="#diary">View diary ↗</a></article>
           <article className="nt-summary-card bmi-card"><div className="nt-summary-icon">⌁</div><span>YOUR BMI</span><strong>{bmi == null ? "—" : bmi.toFixed(1)}</strong><small>{currentBmiCategory}</small><a href="#profile">View health profile ↗</a></article>
+          <article className="nt-summary-card workout-summary-card"><div className="nt-summary-icon">✦</div><span>EXERCISE BURN</span><strong>{formatNumber(workoutCaloriesToday)}</strong><small>{workoutMinutesToday} min of movement today</small><a href="#workouts">Track a workout ↗</a></article>
         </section>
 
         <section className="nt-quick-actions" aria-label="Quick actions">
@@ -976,6 +1122,55 @@ function App() {
               <div className="nt-meal-summary">{MEALS.map(item => <div key={item}><span>{item === "breakfast" ? "☀" : item === "lunch" ? "◉" : item === "dinner" ? "☾" : "✳"} {item}</span><b>{formatNumber(meals[item] ?? meals[item === "snacks" ? "snack" : item] ?? 0)} <small>kcal</small></b></div>)}</div>
               {loading ? <div className="nt-empty"><span className="nt-spinner"/><p>Loading your food diary…</p></div> : logs.length > 0 ? <div className="nt-diary-list">{logs.map((log, index) => { const name = log.food?.name || log.food_name || log.name || `Food entry ${index + 1}`; const logMeal = String(log.meal_type || "snacks"); return <div className="nt-diary-row" key={log.id ?? log.log_id ?? `${name}-${index}`}><span className="nt-diary-emoji">{foodEmoji(name)}</span><div className="nt-diary-details"><b>{name}</b><small>{logMeal} · Quantity {log.quantity ?? 1}</small></div><strong>{formatNumber(log.calories ?? 0)} <small>kcal</small></strong><button type="button" onClick={() => deleteLog(log)} aria-label={`Remove ${name}`}>×</button></div>; })}</div> : <div className="nt-empty"><span>🥗</span><h3>No meals logged yet</h3><p>Start by searching for your first meal or scanning a food photo.</p><a href="#food-search">Find a food ↗</a></div>}
             </section>
+            <section className="nt-panel nt-workout-panel" id="workouts">
+              <div className="nt-panel-heading">
+                <div><span className="nt-eyebrow">MOVE AT YOUR OWN PACE</span><h2>Home <em>workouts</em></h2><p>Simple, equipment-free exercises with clear form cues and a built-in timer.</p></div>
+                <span className="nt-step-tag">03 / MOVE</span>
+              </div>
+
+              <div className="nt-workout-today">
+                <div><span>CALORIES BURNED TODAY</span><strong>{formatNumber(workoutCaloriesToday)} <small>kcal</small></strong><p>{workoutMinutesToday} minutes logged · estimates based on your profile weight</p></div>
+                <div className="nt-workout-today-mark">✦</div>
+              </div>
+
+              <div className="nt-workout-library-heading"><div><h3>Choose an exercise</h3><p>Tap a movement to see its guide and start tracking.</p></div><span>{HOME_WORKOUTS.length} EXERCISES</span></div>
+              <div className="nt-exercise-grid">
+                {HOME_WORKOUTS.map((exercise) => (
+                  <button type="button" key={exercise.id} className={`nt-exercise-card ${selectedWorkout.id === exercise.id ? "selected" : ""}`} onClick={() => chooseWorkout(exercise)} disabled={Boolean(activeWorkout)}>
+                    <span className={`nt-exercise-art art-${exercise.id}`}><ExerciseFigure exercise={exercise}/></span>
+                    <span className="nt-exercise-card-copy"><b>{exercise.name}</b><small>{exercise.focus}</small><span>{exercise.level} · ~{Math.round(exercise.met * 3.5 * (Number(profile.weight) || 70) / 200 * 10)} kcal / 10 min</span></span>
+                  </button>
+                ))}
+              </div>
+
+              <div className="nt-exercise-guide">
+                <div className="nt-guide-art"><ExerciseFigure exercise={selectedWorkout}/><span>{selectedWorkout.level}</span></div>
+                <div className="nt-guide-content">
+                  <span className="nt-eyebrow">EXERCISE GUIDE</span>
+                  <h3>{selectedWorkout.name}</h3>
+                  <p>{selectedWorkout.description}</p>
+                  <div className="nt-guide-meta"><span>{selectedWorkout.focus}</span><span>{selectedWorkout.sets} sets × {selectedWorkout.reps} reps suggested</span></div>
+                  <ol>{selectedWorkout.steps.map((step, index) => <li key={`${selectedWorkout.id}-${index}`}><span>{index + 1}</span>{step}</li>)}</ol>
+                  <div className="nt-form-tip"><b>Form tip</b><p>{selectedWorkout.tips}</p></div>
+                </div>
+              </div>
+
+              <div className="nt-workout-controls">
+                <div className="nt-workout-controls-heading"><div><h3>Workout timer</h3><p>Track the time you actively spend exercising.</p></div><strong className={activeWorkout?.running ? "timer-live" : ""}>{timerLabel}</strong></div>
+                <div className="nt-workout-inputs"><label>Sets<input type="number" min="1" max="20" value={workoutSets} onChange={(event) => setWorkoutSets(event.target.value)} disabled={Boolean(activeWorkout)}/></label><label>Reps per set<input type="number" min="1" max="200" value={workoutReps} onChange={(event) => setWorkoutReps(event.target.value)} disabled={Boolean(activeWorkout)}/></label></div>
+                <div className="nt-workout-buttons">
+                  {!activeWorkout ? <button type="button" className="nt-workout-primary" onClick={startWorkout}>Start workout</button> : <><button type="button" className="nt-workout-primary" onClick={activeWorkout.running ? pauseWorkout : startWorkout}>{activeWorkout.running ? "Pause timer" : "Resume timer"}</button><button type="button" className="nt-workout-finish" onClick={finishWorkout}>Finish & save</button></>}
+                  {activeWorkout && <button type="button" className="nt-workout-reset" onClick={() => { setActiveWorkout(null); setWorkoutNotice("Workout discarded."); }}>Discard</button>}
+                </div>
+                {workoutNotice && <p className="nt-workout-notice" role="status">{workoutNotice}</p>}
+                <small className="nt-workout-disclaimer">Calorie burn is an estimate using exercise intensity (MET), your profile weight and recorded time. Actual results vary.</small>
+              </div>
+
+              <div className="nt-workout-history">
+                <div className="nt-workout-library-heading"><div><h3>Recent workouts</h3><p>Your completed sessions are saved on this device.</p></div></div>
+                {workoutHistory.length ? <div className="nt-workout-history-list">{workoutHistory.slice(0, 6).map((entry) => <div className="nt-workout-history-row" key={entry.id}><span>✓</span><div><b>{entry.name}</b><small>{entry.minutes} min · {entry.sets} sets × {entry.reps} reps</small></div><strong>{entry.calories} kcal</strong></div>)}</div> : <div className="nt-workout-empty">No workouts yet. Choose an exercise above and start your first session.</div>}
+              </div>
+            </section>
           </div>
 
           <aside className="nt-sidebar">
@@ -1000,10 +1195,10 @@ function App() {
 
       <nav className="nt-mobile-nav" aria-label="Mobile navigation">
         <a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><small>Home</small></a>
-        <a href="#food-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><small>Search</small></a>
+        <a href="#food-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><small>Food</small></a>
         <button className="nt-mobile-scan" type="button" onClick={() => { setPhotoExpanded(true); document.getElementById("food-search")?.scrollIntoView({ behavior: "smooth" }); }}><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 9h8v6H8z"/></svg></span><small>Scan</small></button>
+        <a href="#workouts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/></svg><small>Workout</small></a>
         <a href="#diary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a2 2 0 0 1 2 2v16H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z"/><path d="M7 3v18M11 8h5M11 12h5M11 16h3"/></svg><small>Diary</small></a>
-        <a href="#profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><small>Goals</small></a>
       </nav>
     </div>
   );
