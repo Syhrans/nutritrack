@@ -469,132 +469,68 @@ body { background:#f5f6f0; color:#26382d; }
 
 .nt-exercise-card:disabled { cursor:not-allowed; opacity:.72; transform:none; }
 
-
 /* =========================================
-   NUTRITRACK FITNESS / LIME SPORT THEME
-   Inspired by the user's workout app reference
+   N+ APP ICON — BLACK & LIME EDITION
+   Square proportions inspired by an iPhone app icon
 ========================================= */
-:root {
-  --nt-bg:#f6f9f0; --nt-surface:#fff; --nt-surface-2:#eef5e7;
-  --nt-border:rgba(27,39,34,.10); --nt-text:#17221f; --nt-muted:#7b8982;
-  --nt-lime:#c5ff36; --nt-green:#84bd16;
-}
-body { background:#f4f8ed; color:#17221f; }
-.nt-app { color:#17221f; background:radial-gradient(ellipse at 8% 0%,rgba(197,255,54,.22),transparent 28%),radial-gradient(ellipse at 100% 20%,rgba(197,255,54,.13),transparent 30%),#f4f8ed; }
-.nt-header { border-color:rgba(23,34,31,.08); background:rgba(255,255,255,.94); box-shadow:0 6px 25px rgba(20,35,28,.06); }
-.nt-brand,.nt-user-chip { color:#17221f; }
-.nt-brand-mark,.nt-auth-logo { background:#c5ff36; color:#17221f; }
-.nt-brand-mark span,.nt-auth-logo span { color:#547b10; }
-.nt-brand-copy small,.nt-user-chip b,.nt-nav a { color:#7b8982; }
-.nt-nav a:hover,.nt-nav a.active { background:#effbd8; color:#4f7800; }
-.nt-user-chip span { background:#effbd8; color:#4f7800; }
-.nt-logout { border-color:#e3e9df; background:#fff; color:#52605a; }
-.nt-eyebrow,.nt-card-label,.nt-step-tag { color:#6d990e; }
-.nt-live-dot { background:#a5e51c; box-shadow:0 0 0 4px rgba(197,255,54,.20); }
-.nt-welcome-row h1,.nt-card-heading h2,.nt-panel-heading h2,.nt-goal-number strong { color:#17221f; }
-.nt-welcome-row h1 span,.nt-panel-heading h2 em { color:#75a900; }
-.nt-subtitle,.nt-panel-heading p { color:#74817a; }
-.nt-date-chip { border-color:#e3e9df; background:#fff; color:#5d6a63; }
-.nt-date-chip span { color:#75a900; }
-.nt-calorie-card,.nt-summary-card,.nt-panel { border-color:#e5eadf; background:#fff; box-shadow:0 12px 34px rgba(22,36,28,.065); }
-.nt-progress-track,.nt-goal-track { background:#e9efdf; }
-.nt-progress-track span,.nt-goal-track span { background:linear-gradient(90deg,#a6e51b,#c5ff36); }
-.nt-progress-meta b,.nt-calorie-footer strong,.nt-summary-card>strong { color:#17221f; }
-.nt-summary-icon { background:#effbd8; color:#5c8700; }
-.nt-summary-card>a,.nt-text-link,.nt-footer>a:last-child { color:#679400; }
-.nt-action-card { border-color:#e5eadf; background:#fff; color:#17221f; box-shadow:0 5px 18px rgba(22,36,28,.04); }
-.nt-action-card:hover { border-color:#b4e34b; }
-.nt-action-icon { background:#effbd8; color:#5c8700; }
-.nt-action-icon.scan { background:#e8f4f1; color:#398474; }
-.nt-action-icon.goals { background:#f6f0e4; color:#a17b4d; }
-.nt-search { border-color:#e3eadc; background:#f8faf5; }
-.nt-search input { color:#17221f; }
-.nt-search button,.nt-profile-form>button,.nt-scan-analyse-button,.nt-workout-primary,.nt-add-controls>button { background:#c5ff36; color:#17221f; }
-.nt-popular button,.nt-secondary-button { border-color:#e3eadc; background:#f4f7ef; color:#536159; }
-.nt-scanner-box,.nt-scan-details,.nt-selected-food { border-color:#e3eadc; background:#f8faf5; }
-.nt-scanner-heading b,.nt-scan-details-heading b,.nt-selected-heading h3 { color:#26352e; }
-.nt-scanner-icon,.nt-upload-symbol { background:#effbd8; color:#5c8700; }
-.nt-upload-area { border-color:#dce8c9; background:#f7faef; }
-.nt-upload-button { background:#c5ff36; color:#17221f; }
-.nt-macro-grid>div,.nt-meal-summary>div { border-color:#e5eadf; background:#f7f9f4; }
-.nt-diary-row { border-color:#e5eadf; background:#fff; }
-.nt-diary-emoji { background:#effbd8; }
-.nt-goal-legend b,.nt-bmi-inline b,.nt-ai-confidence b { color:#679400; }
-.nt-bmi-inline { border-color:#e3eadc; background:#f7f9f4; }
-.nt-footer { border-color:#e5eadf; }
-.nt-mobile-nav { border-color:#e3eadc; background:rgba(255,255,255,.97); box-shadow:0 -8px 28px rgba(22,36,28,.09); }
-.nt-mobile-nav a,.nt-mobile-nav button { color:#7b8982; }
-.nt-mobile-nav .nt-mobile-scan span { border-color:#f4f8ed; background:#c5ff36; color:#17221f; box-shadow:0 5px 18px rgba(160,220,30,.25); }
-.nt-auth-page { --auth-bg:#f4f8ed; --auth-lime:#c5ff36; --auth-text:#17221f; --auth-muted:#74817a; background:radial-gradient(circle at 12% 8%,rgba(197,255,54,.28),transparent 32%),#f4f8ed; color:#17221f; }
-.nt-auth-glow-one { background:rgba(197,255,54,.20); }
-.nt-auth-glow-two { background:rgba(128,180,30,.12); }
-.nt-auth-layout { border-color:#e3eadc; background:#fff; box-shadow:0 30px 90px rgba(22,36,28,.13); }
-.nt-auth-showcase { background:radial-gradient(circle at 80% 25%,rgba(255,255,255,.24),transparent 35%),linear-gradient(145deg,#eaffb9 0%,#d7f58a 100%); }
-.nt-auth-showcase::after { border-color:rgba(87,123,20,.16); box-shadow:0 0 0 35px rgba(87,123,20,.04),0 0 0 70px rgba(87,123,20,.025); }
-.nt-auth-brand,.nt-auth-showcase-content h1 { color:#17221f; }
-.nt-auth-brand small,.nt-auth-showcase-footer,.nt-auth-form-heading p { color:#74817a; }
-.nt-auth-logo { background:#17221f; color:#c5ff36; }
-.nt-auth-logo span { color:#c5ff36; }
-.nt-auth-eyebrow,.nt-auth-showcase-content h1 em { color:#5c8700; }
-.nt-auth-showcase-content>p { color:#536159; }
-.nt-auth-feature>span { border-color:#cde69a; color:#5c8700; background:rgba(255,255,255,.58); }
-.nt-auth-feature b { color:#26352e; }
-.nt-auth-feature small { color:#74817a; }
-.nt-auth-form-panel { background:#fff; }
-.nt-auth-form-heading h2 { color:#17221f; }
-.nt-auth-tabs { background:#f1f5ec; }
-.nt-auth-tabs button { color:#74817a; }
-.nt-auth-tabs button.active { background:#17221f; color:#c5ff36; box-shadow:0 4px 15px rgba(23,34,31,.16); }
-.nt-auth-form label { color:#536159; }
-.nt-auth-form input,.nt-auth-form select { border-color:#e3eadc; background:#f8faf5; color:#17221f; }
-.nt-auth-form input:focus,.nt-auth-form select:focus { border-color:#a6df20; box-shadow:0 0 0 3px rgba(197,255,54,.16); }
-.nt-auth-submit { background:#c5ff36; color:#17221f; }
-.nt-auth-notice.error { border-color:#efd1c8; background:#fff4f0; color:#a04e3c; }
-.nt-auth-notice.success { border-color:#d5e8b4; background:#f3fbe5; color:#4d7100; }
-.nt-auth-security { color:#74817a; }
-.nt-auth-security span { color:#6d990e; }
-.nt-auth-bottom { color:#98a397; }
 
-/* Workout cards now use real exercise photography, not line drawings. */
-.nt-workout-today { border-color:#e0e9d2; background:linear-gradient(110deg,#effbd8,#f8faf2); }
-.nt-workout-today span { color:#658b0d; }
-.nt-workout-today strong,.nt-workout-library-heading h3,.nt-workout-controls-heading h3 { color:#17221f; }
-.nt-workout-today-mark { background:#c5ff36; color:#17221f; }
-.nt-exercise-card { border-color:#e4eadd; background:#fff; color:#17221f; box-shadow:0 6px 20px rgba(22,36,28,.05); }
-.nt-exercise-card:hover { border-color:#a8dd2b; box-shadow:0 12px 24px rgba(22,36,28,.09); }
-.nt-exercise-card.selected { border-color:#8ecb10; box-shadow:0 0 0 2px rgba(197,255,54,.34); }
-.nt-exercise-art { display:block; height:150px; min-height:150px; padding:0; overflow:hidden; background:#17221f; }
-.nt-exercise-photo { display:block; width:100%; height:100%; min-height:150px; object-fit:cover; object-position:center; transition:transform .35s ease; }
-.nt-exercise-card:hover .nt-exercise-photo { transform:scale(1.045); }
-.nt-exercise-card-copy b { color:#17221f; }
-.nt-exercise-card-copy>span { color:#6b9800; }
-.nt-exercise-guide { border-color:#202b27; background:#17221f; box-shadow:0 14px 34px rgba(16,26,22,.14); }
-.nt-guide-art { position:relative; min-height:250px; padding:0; overflow:hidden; border-radius:12px; background:#26342f; }
-.nt-guide-art .nt-exercise-photo { min-height:250px; height:100%; max-width:none; object-fit:cover; }
-.nt-guide-art>span { position:absolute; left:12px; bottom:12px; background:#c5ff36; color:#17221f; }
-.nt-guide-content>.nt-eyebrow { color:#c5ff36; }
-.nt-guide-content h3 { color:#fff; }
-.nt-guide-content>p { color:#c0cbc4; }
-.nt-guide-meta span { background:rgba(197,255,54,.12); color:#d6ff81; }
-.nt-guide-content li { color:#d0d9d3; }
-.nt-guide-content li>span { background:#c5ff36; color:#17221f; }
-.nt-form-tip { border-left-color:#c5ff36; background:rgba(197,255,54,.10); }
-.nt-form-tip b { color:#d6ff81; }
-.nt-form-tip p { color:#d0d9d3; }
-.nt-workout-controls { border-color:#e1ead4; background:#f6faef; }
-.nt-workout-controls-heading h3 { color:#17221f; }
-.nt-workout-controls-heading>strong.timer-live { color:#679400; }
-.nt-workout-inputs label { color:#536159; }
-.nt-workout-inputs input { border-color:#e0e8d8; color:#17221f; }
-.nt-workout-finish { background:#e8f5cf; color:#4e7100; }
-.nt-workout-history-row { border-color:#e4eadd; background:#fff; }
-.nt-workout-history-row>span { background:#effbd8; color:#679400; }
-.nt-workout-history-row b { color:#17221f; }
-.nt-workout-history-row>strong { color:#679400; }
-.nt-workout-empty { border-color:#dce8ca; color:#74817a; }
-.nt-calorie-exercise-note { border-color:#e5eadf; }
-.nt-calorie-exercise-note b { color:#679400; }
-@media(max-width:560px) {
-  .nt-exercise-art,.nt-exercise-photo { height:132px; min-height:132px; }
-  .nt-guide-art,.nt-guide-art .nt-exercise-photo { min-height:190px; }
+/* Main header and footer logo */
+.nt-brand-mark {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: 13px;
+  background: #080a08 !important;
+  color: #c5ff36 !important;
+  font-family: Manrope, sans-serif;
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: -2px;
+  line-height: 1;
+  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.14);
+}
+
+.nt-brand-mark span {
+  color: #c5ff36 !important;
+}
+
+/* Login and registration logos */
+.nt-auth-logo {
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  border-radius: 13px;
+  background: #080a08 !important;
+  color: #c5ff36 !important;
+  font-size: 24px;
+  font-weight: 950;
+  letter-spacing: -2px;
+  line-height: 1;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+}
+
+.nt-auth-logo span {
+  color: #c5ff36 !important;
+}
+
+/* Mobile login logo */
+@media (max-width: 680px) {
+  .nt-auth-mobile-brand .nt-auth-logo {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 13px;
+    font-size: 23px;
+  }
+}
+
+/* Smaller footer logo */
+@media (max-width: 560px) {
+  .nt-footer .nt-brand-mark {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 12px;
+    font-size: 21px;
+  }
 }
